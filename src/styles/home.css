@@ -497,7 +497,7 @@
 /* ==================== NEWS TEASER ==================== */
 .news-section {
   padding: 120px 0;
-  background: var(--surface-base);
+  background: var(--surface-sunken);
 }
 
 .btn-secondary-link {

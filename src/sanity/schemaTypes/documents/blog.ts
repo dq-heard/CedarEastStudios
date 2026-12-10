@@ -30,9 +30,16 @@ export const post = defineType({
       name: "category",
       title: "Category",
       type: "string",
-      options: { list: ["Local SEO", "Conversion Strategy", "Brand Strategy"] },
+      options: {
+        list: ["Studio Notes", "Website Care", "Small Business Tips"],
+      },
     }),
-    defineField({ name: "authorName", title: "Author Name", type: "string" }),
+    defineField({
+      name: "authorName",
+      title: "Author Name",
+      type: "string",
+      initialValue: "Quentin Heard",
+    }),
     defineField({
       name: "excerpt",
       title: "Excerpt (card + search results)",
