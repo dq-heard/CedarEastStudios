@@ -11,7 +11,7 @@ export const homePage = defineType({
     { name: "process", title: "Process" },
     { name: "work", title: "Work" },
     { name: "testimonials", title: "Testimonials" },
-    { name: "news", title: "News" },
+    { name: "news", title: "Blog" },
   ],
   fields: [
     // ---- Hero ----
