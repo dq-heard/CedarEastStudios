@@ -1,6 +1,7 @@
 ---
+import { Image } from "astro:assets";
 import type { Site } from "../sanity/site";
-import { highlight } from "../utils/highlight";
+import logo from "../assets/logo-transparent.png";
 
 const { site } = Astro.props as { site: Site };
 const { settings, footer, services, legal, hasWork, hasPosts } = site;
@@ -11,32 +12,18 @@ const socials = settings.socials ?? [];
   <div class="container">
     <div class="row g-5">
       <div class="col-xl-4">
-        <a
-          id="footer-brand-title"
-          class="footer-brand"
-          href="/"
-          aria-label={`${settings.agencyName}, home`}
-          set:html={highlight(settings.brandName)}
-        />
+        <a class="footer-logo" href="/">
+          <Image
+            src={logo}
+            alt="Cedar East Studios"
+            width={180}
+            densities={[1, 2]}
+            loading="lazy"
+          />
+        </a>
         {
           footer.brandDescription && (
             <p class="footer-description">{footer.brandDescription}</p>
-          )
-        }
-        {
-          socials.length > 0 && (
-            <div class="footer-socials" aria-label="Social media links">
-              {socials.map((s) => (
-                <a
-                  href={s.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={s.platform}
-                >
-                  <i class={s.iconName} aria-hidden="true" />
-                </a>
-              ))}
-            </div>
           )
         }
       </div>
@@ -109,6 +96,22 @@ const socials = settings.socials ?? [];
             <div class="footer-contact-item">
               <i class="fas fa-clock" aria-hidden="true" />
               <span>{settings.responseTimeText}</span>
+            </div>
+          )
+        }
+        {
+          socials.length > 0 && (
+            <div class="footer-socials mt-4" aria-label="Social media links">
+              {socials.map((s) => (
+                <a
+                  href={s.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={s.platform}
+                >
+                  <i class={s.iconName} aria-hidden="true" />
+                </a>
+              ))}
             </div>
           )
         }

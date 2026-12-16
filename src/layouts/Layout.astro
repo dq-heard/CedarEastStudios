@@ -31,10 +31,18 @@ const site = await getSite();
 const { settings } = site;
 
 // "About" -> "About | Cedar East Studios". Titles that already name the agency are left alone.
-const withAgency = (t: string) =>
-  settings.agencyName && !t.includes(settings.agencyName)
-    ? `${t} | ${settings.agencyName}`
-    : t;
+const MAX_TITLE = 60;
+const shortName = settings.agencyName?.replace(/\s+Studios$/i, "");
+
+const withAgency = (t: string) => {
+  const name = settings.agencyName;
+  if (!name || !shortName) return t;
+  if (t.toLowerCase().includes(shortName.toLowerCase())) return t; // already names the brand
+  const full = `${t} | ${name}`;
+  if (full.length <= MAX_TITLE) return full;
+  const short = `${t} | ${shortName}`;
+  return short.length <= MAX_TITLE ? short : t;
+};
 const pageTitle = title
   ? withAgency(title)
   : (settings.seoTitle ?? settings.agencyName);
@@ -51,17 +59,45 @@ const canonical = Astro.site
   : undefined;
 
 // Business details for search engines, from Site Settings
+const siteUrl = Astro.site;
+const [city, region] = (settings.address ?? "").split(",").map((s) => s.trim());
+const defaultShare = settings.ogImage
+  ? urlFor(settings.ogImage)
+      .width(1200)
+      .height(630)
+      .fit("crop")
+      .auto("format")
+      .url()
+  : undefined;
+
 const jsonLd = settings.agencyName
   ? {
       "@context": "https://schema.org",
-      "@type": "ProfessionalService",
+      "@type": "Organization",
+      "@id": siteUrl ? new URL("/#organization", siteUrl).href : undefined,
       name: settings.agencyName,
-      url: Astro.site?.href,
+      alternateName: "Cedar East",
+      url: siteUrl?.href,
+      logo: siteUrl
+        ? {
+            "@type": "ImageObject",
+            url: new URL("/logo.png", siteUrl).href,
+            width: 1200,
+            height: 1200,
+          }
+        : undefined,
       description: settings.seoDescription,
       email: settings.supportEmail,
-      address: settings.address,
-      image: ogImage,
-      sameAs: settings.socials?.map((s) => s.url),
+      address: city
+        ? {
+            "@type": "PostalAddress",
+            addressLocality: city,
+            addressRegion: region,
+            addressCountry: "US",
+          }
+        : undefined,
+      image: defaultShare,
+      sameAs: (settings.socials ?? []).map((s) => s.url).filter(Boolean),
     }
   : null;
 // Escape "<" so the JSON can never close the script tag
@@ -75,10 +111,11 @@ const jsonLdText = jsonLd
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
-    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" href="/favicon-96.png" type="image/png" sizes="96x96" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     {
       site.hasPosts && (
         <link

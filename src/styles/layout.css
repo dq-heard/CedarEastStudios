@@ -280,7 +280,7 @@
   color: rgba(255, 255, 255, 0.65);
 }
 
-.footer-brand {
+/* .footer-brand {
   font-family: var(--font-heading);
   font-size: 2rem;
   font-weight: 900;
@@ -293,6 +293,20 @@
 
 .footer-brand span {
   color: var(--color-primary);
+} */
+
+.footer-logo {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+.footer-logo img {
+  display: block;
+  border-radius: var(--radius-md);
+}
+.footer-logo:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 4px;
+  border-radius: var(--radius-md);
 }
 
 .footer-description {

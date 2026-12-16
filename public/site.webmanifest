@@ -1,0 +1,10 @@
+{
+  "name": "Cedar East Studios",
+  "short_name": "Cedar East",
+  "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ],
+  "theme_color": "#1a1714",
+  "background_color": "#1a1714"
+}
