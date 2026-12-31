@@ -370,7 +370,7 @@ body:has(.service-modal[open]) {
 }
 
 .featured .pricing-tier {
-  color: var(--orange-deep);
+  color: var(--cinnamon);
 }
 
 .pricing-prefix {
@@ -462,16 +462,16 @@ body:has(.service-modal[open]) {
   outline-offset: 2px;
 }
 .pricing-card.featured .btn-pricing {
-  background: var(--orange-deep);
-  border-color: var(--orange-deep);
+  background: var(--cinnamon);
+  border-color: var(--cinnamon);
   color: #fff;
 }
 .pricing-card.featured .btn-pricing:hover {
-  background: color-mix(in srgb, var(--orange-deep) 88%, black);
-  border-color: color-mix(in srgb, var(--orange-deep) 88%, black);
+  background: color-mix(in srgb, var(--cinnamon) 88%, black);
+  border-color: color-mix(in srgb, var(--cinnamon) 88%, black);
 }
 .pricing-card.featured .btn-pricing:focus-visible {
-  outline: 3px solid var(--orange-deep);
+  outline: 3px solid var(--cinnamon);
 }
 
 /* Retainer banner */
@@ -487,7 +487,7 @@ body:has(.service-modal[open]) {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--orange-deep);
+  color: var(--cinnamon);
 }
 .retainer-title {
   margin-bottom: 8px;
@@ -519,19 +519,19 @@ body:has(.service-modal[open]) {
   text-decoration: none;
   font-size: 0.88rem;
   font-weight: 600;
-  color: var(--orange-deep);
-  border: 1.5px solid var(--orange-deep);
+  color: var(--cinnamon);
+  border: 1.5px solid var(--cinnamon);
   border-radius: 100px;
   transition: var(--transition-fast);
 }
 .btn-retainer:hover,
 .btn-retainer:focus-visible {
-  background: var(--orange-deep);
+  background: var(--cinnamon);
   color: #fff;
   outline: none;
 }
 .btn-retainer:focus-visible {
-  outline: 3px solid var(--orange-deep);
+  outline: 3px solid var(--cinnamon);
   outline-offset: 2px;
 }
 

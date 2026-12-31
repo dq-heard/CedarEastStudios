@@ -238,7 +238,7 @@
 }
 
 .cta-badge::before {
-  background: var(--orange-deep);
+  background: var(--cinnamon);
 }
 
 .cta-bottom-title {

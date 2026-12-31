@@ -8,9 +8,9 @@
 /* ==================== CSS VARIABLES ==================== */
 :root {
   /* --- Brand & Accent Palette (Named for Intent) --- */
-  --orange: #b84f09; /* about 4.6:1 on cream, 5.2:1 with white text */
-  --orange-deep: #8f3d06; /* hover */
-  --orange-bright: #ea6a0c; /* fills only: button backgrounds, badges, icon tiles, borders */
+  --paprika: #b84f09; /* about 4.6:1 on cream, 5.2:1 with white text */
+  --cinnamon: #8f3d06; /* hover, links */
+  --marmalade: #ea6a0c; /* fills only: button backgrounds, badges, icon tiles, borders */
   --honey: #e9a23b; /* Highlights, rules, icons. Never small text on cream (1.9:1) */
   --butter: #f1d7a1;
   --herb: #2f5d50; /* Optional cool accent, used sparingly: 6.6:1 on cream */
@@ -31,13 +31,13 @@
   --on-primary: #fff;
 
   /* --- UI Functional Aliases --- */
-  --color-primary: var(--orange);
-  --color-primary-hover: var(--orange-deep);
-  --bright-primary: var(--orange-bright);
-  --bright-hover: var(--orange-bright);
+  --color-primary: var(--paprika);
+  --color-primary-hover: var(--cinnamon);
+  --bright-primary: var(--marmalade);
+  --bright-hover: var(--marmalade);
   --color-accent: var(--honey);
   --hero-accent: var(--butter);
-  --link-color: var(--orange-deep);
+  --link-color: var(--cinnamon);
   --border-color: #ddd2be;
 
   /* --- Shadows (Depth & Elevation) --- */
@@ -61,8 +61,9 @@
 
 [data-theme="dark"] {
   /* --- Brand & Accent Palette (Dark Mode Adjustments) --- */
-  --orange: #f97316; /* 6.4:1 on the dark surface */
-  --orange-deep: #fb923c; /* Lighter on hover in dark mode: 7.9:1 with dark text */
+  --paprika: #f97316; /* 6.4:1 on the dark surface */
+  --apricot: #fb923c; /* dark-mode hover: 7.9:1 with dark text */
+  --marmalade: #f97316; /* fills match the logo's East */
   --honey: #f2b24d;
   --herb: #7fb5a1; /* 7.7:1 on the dark surface */
   --charcoal: #151311;
@@ -81,8 +82,9 @@
   --on-primary: #1a1714; /* Dark text on bright orange, 6.4:1 */
 
   /* --- UI Functional Aliases --- */
-  --color-primary: var(--orange);
-  --color-primary-hover: var(--orange-deep);
+  --color-primary: var(--paprika);
+  --color-primary-hover: var(--apricot);
+  --link-color: var(--apricot);
   --color-accent: var(--honey);
   --border-color: #35302a;
 
@@ -293,7 +295,7 @@ section {
 }
 
 .btn-secondary:focus-visible {
-  outline: 3px solid var(--orange);
+  outline: 3px solid var(--paprika);
   outline-offset: 3px;
 }
 

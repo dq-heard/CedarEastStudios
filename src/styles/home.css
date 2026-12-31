@@ -229,7 +229,7 @@
 }
 
 .ticker-item:hover {
-  color: var(--orange-deep);
+  color: var(--cinnamon);
 }
 
 @keyframes tickerLoop {

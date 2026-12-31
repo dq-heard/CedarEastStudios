@@ -181,8 +181,8 @@ textarea.form-control {
   font-size: 0.95rem;
   font-weight: 600;
   color: #fff;
-  background: var(--orange-deep);
-  border: 1px solid var(--orange-deep);
+  background: var(--cinnamon);
+  border: 1px solid var(--cinnamon);
   border-radius: 100px;
   cursor: pointer;
   transition:
@@ -191,12 +191,12 @@ textarea.form-control {
 }
 .btn-submit-primary:hover,
 .btn-submit-primary:focus-visible {
-  background: color-mix(in srgb, var(--orange-deep) 88%, black);
-  border-color: color-mix(in srgb, var(--orange-deep) 88%, black);
+  background: color-mix(in srgb, var(--cinnamon) 88%, black);
+  border-color: color-mix(in srgb, var(--cinnamon) 88%, black);
   box-shadow: var(--shadow-md);
 }
 .btn-submit-primary:focus-visible {
-  outline: 3px solid var(--orange-deep);
+  outline: 3px solid var(--cinnamon);
   outline-offset: 3px;
 }
 .btn-submit-primary:disabled {
@@ -298,7 +298,7 @@ textarea.form-control {
   color: var(--text-muted);
 }
 .cal-fallback a {
-  color: var(--orange-deep);
+  color: var(--cinnamon);
   text-underline-offset: 3px;
 }
 
